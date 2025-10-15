@@ -4,7 +4,6 @@ include "conexao.php";
 $id = $_GET['id'] ?? null;
 
 if (!$id) {
-    // Redireciona de volta para a lista se o ID não for fornecido
     header("Location: index.php?msg=" . urlencode("Erro: ID do produto não informado."));
     exit();
 }
@@ -16,7 +15,6 @@ try {
     $produto = $stmt->fetch(PDO::FETCH_ASSOC);
 
     if (!$produto) {
-        // Redireciona de volta para a lista se o produto não for encontrado
         header("Location: index.php?msg=" . urlencode("Erro: Produto não encontrado."));
         exit();
     }
@@ -32,17 +30,17 @@ try {
     <title>Editar Produto - ID <?= $produto['id'] ?></title>
     <style>
         :root {
-            --cor-principal: #5a189a; /* Roxo Escuro */
-            --cor-secundaria: #9d4edd; /* Roxo Médio */
-            --cor-fundo: #f5f5f5; /* Fundo Claro */
-            --cor-texto: #333333; /* Texto Escuro */
+            --cor-principal: #5a189a; 
+            --cor-secundaria: #9d4edd; 
+            --cor-fundo: #f5f5f5; 
+            --cor-texto: #333333; 
         }
 
         body.dark {
-            --cor-fundo: #1e1e2f; /* Fundo Escuro */
-            --cor-texto: #e0e0e0; /* Texto Claro */
-            --cor-secundaria: #be95ff; /* Roxo Médio Brilhante */
-            --cor-principal: #9d4edd; /* Roxo Escuro Brilhante */
+            --cor-fundo: #1e1e2f; 
+            --cor-texto: #e0e0e0; 
+            --cor-secundaria: #be95ff; 
+            --cor-principal: #9d4edd; 
         }
 
         body {
@@ -58,7 +56,7 @@ try {
             text-align: center;
             color: var(--cor-principal);
             margin-bottom: 30px;
-            text-shadow: none; /* Remove a sombra antiga */
+            text-shadow: none; 
         }
 
         form {
@@ -71,7 +69,7 @@ try {
         }
         
         body.dark form {
-            background: #2b2b40; /* Fundo do formulário Escuro */
+            background: #2b2b40; 
             box-shadow: 0 4px 10px rgba(0,0,0,0.4);
         }
 
@@ -79,7 +77,7 @@ try {
             display: block;
             margin: 12px 0 5px;
             font-weight: 700;
-            color: var(--cor-texto); /* Usa a cor do texto do tema */
+            color: var(--cor-texto); 
         }
 
         form input[type="text"],
@@ -91,11 +89,10 @@ try {
             font-size: 1rem;
             box-sizing: border-box;
             transition: border-color 0.3s ease, background-color 0.3s ease, color 0.3s ease;
-            background-color: #fff; /* Input branco no tema claro */
-            color: #333; /* Texto preto no tema claro */
+            background-color: #fff; 
+            color: #333; 
         }
         
-        /* Inputs brancos e texto escuro no modo escuro */
         body.dark form input[type="text"],
         body.dark form input[type="number"] {
             background-color: #fff; 
@@ -115,7 +112,7 @@ try {
             border: none;
             color: white;
             padding: 12px 24px;
-            border-radius: 8px; /* Ajustado para 8px para consistência */
+            border-radius: 8px; 
             font-weight: 700;
             cursor: pointer;
             font-size: 1.1rem;
@@ -178,7 +175,6 @@ function toggleTema() {
     }
 }
 
-// Aplica o tema salvo ao carregar a página
 if(localStorage.getItem('tema') === 'escuro') {
     document.body.classList.add('dark');
 }

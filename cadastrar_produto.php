@@ -31,11 +31,9 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
         $mensagem = "Preencha todos os campos obrigatórios.";
     }
 
-    // redireciona pra index com mensagem (opcional: passa a mensagem via GET se quiser)
     header("Location: index.php?msg=" . urlencode($mensagem));
     exit;
 }
 
-// busca produtos para listar
 $stmt = $pdo->query("SELECT * FROM produtos ORDER BY id DESC");
 $produtos = $stmt->fetchAll(PDO::FETCH_ASSOC);

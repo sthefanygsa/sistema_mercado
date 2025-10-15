@@ -1,10 +1,8 @@
 <?php
 include "conexao.php";
 
-// Mensagem de feedback
 $mensagem = $_GET['msg'] ?? '';
 
-// Filtros
 $filtro_descricao = $_GET['filtro_descricao'] ?? '';
 $filtro_qtd_min = $_GET['filtro_qtd_min'] ?? '';
 $filtro_preco_max = $_GET['filtro_preco_max'] ?? '';
@@ -120,21 +118,17 @@ form input[type="number"],
     box-sizing: border-box;
 }
 
-/* REGRAS ADICIONADAS/AJUSTADAS PARA FAZER TODOS OS INPUTS BRANCOS NO DARK MODE */
-
-/* Inputs do formulário ADICIONAR PRODUTO */
 body.dark .formulario input[type="text"],
 body.dark .formulario input[type="number"] {
-    background-color: #fff; /* Fundo branco/claro */
-    color: #333; /* Texto escuro */
+    background-color: #fff; 
+    color: #333; 
     border: 2px solid var(--cor-principal);
 }
 
-/* Inputs do formulário FILTRAR PRODUTOS */
 body.dark .filtro form input[type="text"],
 body.dark .filtro form input[type="number"] {
-    background-color: #fff; /* Fundo branco/claro */
-    color: #333; /* Texto escuro */
+    background-color: #fff; 
+    color: #333; 
     border: 2px solid var(--cor-principal);
 }
 
@@ -165,7 +159,6 @@ form button:hover,
     background-color: var(--cor-secundaria);
 }
 
-/* INÍCIO DAS REGRAS DA TABELA (AJUSTADAS NO PASSO ANTERIOR) */
 table {
     width: 100%;
     border-collapse: collapse;
@@ -210,7 +203,6 @@ table tbody tr:nth-child(even) {
 body.dark table tbody tr:nth-child(even) {
     background-color: #383852;
 }
-/* FIM DAS REGRAS DA TABELA */
 
 .acoes button {
     margin: 0 5px;
@@ -261,15 +253,6 @@ body.dark table tbody tr:nth-child(even) {
     box-shadow: 0 4px 10px rgba(0,0,0,0.1);
     border: 2px solid var(--cor-principal);
 }
-
-/* REGRA ORIGINAL PROBLEMATICA REMOVIDA/AJUSTADA: 
-body.dark .filtro input,
-body.dark .filtro button {
-    background-color: var(--cor-fundo);
-    color: var(--cor-texto);
-    border: 2px solid #555;
-}
-*/
 
 </style>
 </head>
