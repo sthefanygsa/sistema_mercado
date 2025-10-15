@@ -1,30 +1,23 @@
 <?php
-$servidor = "localhost";
-$usuario  = "root";
-$senha    = "";
-$banco    = "mercado";
- 
+include "conexao.php";
+
+$id = $_GET['id'] ?? null;
+
+if (!$id) {
+    die("ID do produto não informado.");
+}
+
 try {
-    $pdo = new PDO("mysql:host=$servidor;dbname=$banco;charset=utf8", $usuario, $senha);
-    $pdo->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
- 
-    $id = $_GET['id'] ?? null;
- 
-    if (!$id) {
-        die("ID do produto não informado.");
-    }
- 
     $stmt = $pdo->prepare("SELECT * FROM produtos WHERE id = :id");
     $stmt->bindParam(":id", $id, PDO::PARAM_INT);
     $stmt->execute();
     $produto = $stmt->fetch(PDO::FETCH_ASSOC);
- 
 
     if (!$produto) {
         die("Produto não encontrado.");
     }
 } catch (PDOException $e) {
-    die("Erro de conexão: " . $e->getMessage());   
+    die("Erro de conexão: " . $e->getMessage());
 }
 ?>
 
@@ -34,7 +27,6 @@ try {
     <meta charset="UTF-8" />
     <title>Editar Produto</title>
     <style>
-        
         body {
             font-family: Arial, sans-serif;
             margin: 20px auto;
@@ -88,9 +80,9 @@ try {
             cursor: pointer;
             font-size: 1.1rem;
             transition: background-color 0.3s ease;
-            box-shadow: 0 3px 7px rgba(0,0,0,0.15);
             display: block;
             width: 100%;
+            box-shadow: 0 3px 7px rgba(0,0,0,0.15);
         }
         form button:hover {
             background-color: #90DBF4; 
@@ -120,4 +112,3 @@ try {
 </form>
 </body>
 </html>
-

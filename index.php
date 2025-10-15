@@ -1,44 +1,36 @@
 <?php
-$servidor = "localhost";
-$usuario  = "root";
-$senha    = "";
-$banco    = "mercado";
+include "conexao.php";
 
-include "cadastrar_produto.php";
-try {
-    $pdo = new PDO("mysql:host=$servidor;dbname=$banco;charset=utf8", $usuario, $senha);
-    $pdo->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
-
-    $mensagem = $_GET['msg'] ?? '';
+$mensagem = $_GET['msg'] ?? '';
 
 $filtro_descricao = $_GET['filtro_descricao'] ?? '';
 $filtro_qtd_min = $_GET['filtro_qtd_min'] ?? '';
 $filtro_preco_max = $_GET['filtro_preco_max'] ?? '';
 
-$sql = "SELECT * FROM produtos WHERE 1=1";
-$params = [];
+try {
+    $sql = "SELECT * FROM produtos WHERE 1=1";
+    $params = [];
 
-if ($filtro_descricao !== '') {
-    $sql .= " AND descricao LIKE :descricao";
-    $params[':descricao'] = '%' . $filtro_descricao . '%';
-}
+    if ($filtro_descricao !== '') {
+        $sql .= " AND descricao LIKE :descricao";
+        $params[':descricao'] = '%' . $filtro_descricao . '%';
+    }
 
-if ($filtro_qtd_min !== '') {
-    $sql .= " AND qtd_estoque >= :qtd_min";
-    $params[':qtd_min'] = $filtro_qtd_min;
-}
+    if ($filtro_qtd_min !== '') {
+        $sql .= " AND qtd_estoque >= :qtd_min";
+        $params[':qtd_min'] = $filtro_qtd_min;
+    }
 
-if ($filtro_preco_max !== '') {
-    $sql .= " AND preco <= :preco_max";
-    $params[':preco_max'] = $filtro_preco_max;
-}
+    if ($filtro_preco_max !== '') {
+        $sql .= " AND preco <= :preco_max";
+        $params[':preco_max'] = $filtro_preco_max;
+    }
 
-$sql .= " ORDER BY id DESC";
+    $sql .= " ORDER BY id DESC";
 
-$stmt = $pdo->prepare($sql);
-$stmt->execute($params);
-$produtos = $stmt->fetchAll(PDO::FETCH_ASSOC);
-
+    $stmt = $pdo->prepare($sql);
+    $stmt->execute($params);
+    $produtos = $stmt->fetchAll(PDO::FETCH_ASSOC);
 
 } catch (PDOException $e) {
     die("Erro de conexão: " . $e->getMessage());
