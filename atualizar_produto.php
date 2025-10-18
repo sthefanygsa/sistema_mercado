@@ -19,7 +19,7 @@ if ($id && $descricao && $qtd_estoque && $preco) {
         $stmt->bindParam(":preco", $preco);
 
         if ($stmt->execute()) {
-            header("Location: index.php?msg=Produto atualizado com sucesso");
+            header("Location: cadastrar_produto.php?msg=Produto atualizado com sucesso");
             exit;
         } else {
             echo "Erro ao atualizar produto.";
