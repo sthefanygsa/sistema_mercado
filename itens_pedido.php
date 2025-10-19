@@ -1,7 +1,6 @@
 <?php
 include "conexao.php";
 
-// Buscar pedidos e produtos do banco
 try {
     $pedidos = $pdo->query("SELECT id_pedido, data_pedido FROM pedidos ORDER BY id_pedido DESC")->fetchAll(PDO::FETCH_ASSOC);
     $produtos = $pdo->query("SELECT id, descricao FROM produtos ORDER BY descricao ASC")->fetchAll(PDO::FETCH_ASSOC);

@@ -3,7 +3,6 @@ include "conexao.php";
 
 $mensagem = $_GET['msg'] ?? '';
 
-// Inserir cliente
 if ($_SERVER["REQUEST_METHOD"] === "POST" && isset($_POST['adicionar'])) {
     $nome = $_POST['nome'] ?? '';
     $email = $_POST['email'] ?? '';
@@ -31,7 +30,6 @@ if ($_SERVER["REQUEST_METHOD"] === "POST" && isset($_POST['adicionar'])) {
     }
 }
 
-// Excluir cliente
 if (isset($_GET['excluir'])) {
     $id = $_GET['excluir'];
     $pdo->prepare("DELETE FROM clientes WHERE id = :id")->execute([':id' => $id]);
@@ -39,7 +37,6 @@ if (isset($_GET['excluir'])) {
     exit;
 }
 
-// Buscar clientes
 $clientes = $pdo->query("SELECT * FROM clientes ORDER BY id DESC")->fetchAll(PDO::FETCH_ASSOC);
 ?>
 
