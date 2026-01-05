@@ -2,7 +2,7 @@
 <html lang="pt-br">
 <head>
 <meta charset="UTF-8">
-<title>Sistema Mercado - Home</title>
+<title>Sistema de Gestão Comercial - Home</title>
 <style>
 :root {
     --cor-principal: #5a189a;
@@ -64,7 +64,7 @@ a.button:hover {
 
 <div class="tema-toggle" onclick="toggleTema()">🌗 Alternar Tema</div>
 
-<h1>Sistema Mercado</h1>
+<h1>Sistema de Gestão Comercial</h1>
 
 <a href="cadastrar_produto.php" class="button">Produtos</a>
 <a href="cadastrar_cliente.php" class="button">Clientes</a>
